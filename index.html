@@ -1119,21 +1119,19 @@
 
   try {
 
-    await fetch(
+    fetch(
       "https://script.google.com/macros/s/AKfycbyRew3YJdbrZeZBbW2PbPTBvjhS4uXxPmTr82bwrlYTmqbOoie_zt5kTFWvGc-OGuXl/exec",
       {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
+        mode: "no-cors",
         body: JSON.stringify({
           selectedDate: selectedDate
         })
       }
     );
 
-  } catch(error) {
-    console.error(error);
+  } catch(err) {
+    console.error(err);
   }
 
   selectedDateText.textContent = selectedDate;
